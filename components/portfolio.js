@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { additionalDocuments, awards, courses, engineering, milestones, papers, profiles } from './records';
+import { additionalDocuments, awards, courses, education, engineering, milestones, papers, profiles, supplementaryCourses } from './records';
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
 const privateDraft = process.env.PORTFOLIO_LOCAL_DOCUMENTS === '1';
@@ -17,12 +17,15 @@ const copy = {
       ['Engineering education', 'Adaptive assessment, academic mobility, and student success.'],
     ],
     publications: 'Publications', research: 'Engineering projects', awards: 'Awards & TDK',
-    teaching: 'Teaching', international: 'International work & education', archive: 'Research documents',
+    teaching: 'Teaching', international: 'International work & education', study: 'Education', archive: 'Research documents',
     thesis: 'Supervisor', paper: 'Paper PDF', proceedings: 'Proceedings', proceedingsSite: 'Proceedings portal',
-    accepted: 'Accepted for publication', official: 'Official record', source: 'Original project', manuscript: 'Author manuscript PDF',
+    accepted: 'Accepted for publication', official: 'Official record', manuscript: 'Author manuscript PDF',
     project: 'Project record', course: 'Course page', notes: 'Lecture notes PDF',
     footer: 'Academic portfolio', top: 'Back to top',
-    teachingText: 'I taught practical classes for Mathematics G1, G2, and G3 at BME. I co-authored the G1 and G2 lecture notes with Tibor Sándor, with Brigitta Szilágyi as reviewer.',
+    bmeTeaching: 'BME · Mathematics',
+    teachingText: 'I have taught mathematics at BME since 2024. The autumn 2026 semester is my fifth. I teach G1, G2 and G3 practical classes and have taught the bridging and honours courses listed below. I co-authored the G1 and G2 lecture notes with Tibor Sándor, reviewed by Brigitta Szilágyi.',
+    corvinus: 'Corvinus University of Budapest',
+    businessTeaching: 'I teach Mathematics for Business in English, starting in September 2026.',
   },
   hu: {
     name: 'Kun László Ákos', shortName: 'Kun László Ákos', skip: 'Ugrás a tartalomra',
@@ -35,12 +38,15 @@ const copy = {
       ['Mérnökképzés', 'Adaptív mérés, tanulmányi mobilitás és hallgatói eredményesség.'],
     ],
     publications: 'Publikációk', research: 'Mérnöki projektek', awards: 'Díjak és TDK',
-    teaching: 'Oktatás', international: 'Nemzetközi projektek és tanulmányok', archive: 'Kutatási dokumentumok',
+    teaching: 'Oktatás', international: 'Nemzetközi projektek és tanulmányok', study: 'Tanulmányok', archive: 'Kutatási dokumentumok',
     thesis: 'Témavezető', paper: 'Cikk PDF', proceedings: 'Konferenciakötet', proceedingsSite: 'Kiadvány oldala',
-    accepted: 'Közlésre elfogadva', official: 'Hivatalos eredmény', source: 'Eredeti munkafájl', manuscript: 'Szerzői kézirat PDF',
+    accepted: 'Közlésre elfogadva', official: 'Hivatalos eredmény', manuscript: 'Szerzői kézirat PDF',
     project: 'A projekt oldala', course: 'Kurzusoldal', notes: 'Jegyzet PDF',
     footer: 'Akadémiai portfólió', top: 'Vissza az oldal tetejére',
-    teachingText: 'A BME-n Matematika G1, G2 és G3 gyakorlatokat tartottam. A G1 és G2 előadásjegyzetet Sándor Tiborral közösen készítettem, Szilágyi Brigitta lektorálásával.',
+    bmeTeaching: 'BME · Matematika',
+    teachingText: '2024 óta oktatok matematikát a BME-n. A 2026-os őszi félév az ötödik oktatói félévem. Matematika G1, G2 és G3 gyakorlatokat tartok, és az alább felsorolt felzárkóztató és tehetséggondozó tárgyakat is oktattam. A G1 és G2 előadásjegyzetet Sándor Tiborral közösen készítettem, Szilágyi Brigitta lektorálásával.',
+    corvinus: 'Budapesti Corvinus Egyetem',
+    businessTeaching: '2026 szeptemberétől angol nyelven oktatom a Mathematics for Business tárgyat.',
   },
 };
 
@@ -58,10 +64,17 @@ function resolvePrivate(file) {
     ? base + '/private-pdfs/' + file : null;
 }
 
-function DocumentLink({ doc, locale, strings }) {
+function DocumentLink({ doc, locale }) {
   const local = resolvePrivate(doc.file);
-  if (!local && (!privateDraft || !doc.href)) return null;
-  return <Link className="text-link" href={local || doc.href}>{local ? doc.label[locale] : doc.label[locale].replace(/ PDF$/, '') + ' · ' + strings.source}</Link>;
+  return local && <Link className="text-link" href={local}>{doc.label[locale]}</Link>;
+}
+
+function AwardBadge({ item, locale }) {
+  const medal = item.award === 'first' || item.award === 'third';
+  return <span className={'award-badge award-' + item.award}>
+    <span aria-hidden="true" className={'award-icon ' + (medal ? 'award-trophy' : 'award-star')}></span>
+    {item.result[locale]}
+  </span>;
 }
 
 function Section({ id, title, highlight = false, children }) {
@@ -115,7 +128,7 @@ export function Portfolio({ locale }) {
       <div className="profiles">
         <div className="wrap profile-grid">
           {profiles.map(profile => <a key={profile.label} href={profile.href}>
-            <span>{profile.label}</span><span>{profile.detail}</span>
+            <span>{profile.label}</span>{profile.label !== profile.detail && <span>{profile.detail}</span>}
           </a>)}
         </div>
       </div>
@@ -147,7 +160,7 @@ export function Portfolio({ locale }) {
             <h3>{project.title[locale]}</h3>
             <p>{project.text[locale]}</p>
             <p className="mentor">{strings.thesis} · {nameFormat[locale]}</p>
-            <div className="link-row">{project.docs.map(doc => <DocumentLink key={doc.file} doc={doc} locale={locale} strings={strings}/>)}</div>
+            <div className="link-row">{project.docs.map(doc => <DocumentLink key={doc.file} doc={doc} locale={locale}/>)}</div>
           </article>)}
         </div>
       </Section>
@@ -156,15 +169,19 @@ export function Portfolio({ locale }) {
           {awards.map(item => <article className="entry result" key={item.venue + item.year + item.title.en}>
             <span className="year">{item.year}</span>
             <div>
-              <div className="entry-meta"><span>{item.venue}</span><span className="status">{item.result[locale]}</span></div>
+              <div className="entry-meta"><span>{item.venue}</span><AwardBadge item={item} locale={locale}/></div>
               <h3>{item.title[locale]}</h3>
               <p className="mentor">{strings.thesis} · {item.mentor[locale]}</p>
-              <Link className="text-link" href={item.href}>{strings.official}</Link>
+              <div className="link-row">
+                <Link className="text-link" href={item.pdf ? base + '/pdf/' + item.pdf : item.href}>{strings.official}</Link>
+                {item.localPaper && <DocumentLink doc={{ file: item.localPaper, label: { hu: 'Dolgozat PDF', en: 'Paper PDF' } }} locale={locale}/>}
+              </div>
             </div>
           </article>)}
         </div>
       </Section>
       <Section id="teaching" title={strings.teaching} highlight>
+        <h3 className="teaching-heading">{strings.bmeTeaching}</h3>
         <p className="section-description">{strings.teachingText}</p>
         <div className="course-grid">
           {courses.map(course => <article className="course" key={course.code}>
@@ -175,9 +192,29 @@ export function Portfolio({ locale }) {
             </div>
           </article>)}
         </div>
+        <div className="course-lists">
+          {supplementaryCourses.map(group => <section key={group.title.en} className="course">
+            <h4>{group.title[locale]}</h4>
+            <ul>{group.courses.map(course => <li key={course.en}>
+              {course.href ? <Link className="text-link" href={course.href}>{course[locale]}</Link> : course[locale]}
+            </li>)}</ul>
+          </section>)}
+        </div>
+        <div className="course corvinus-course">
+          <h3>{strings.corvinus}</h3>
+          <p>{strings.businessTeaching}</p>
+        </div>
       </Section>
       <Section id="international" title={strings.international}>
         <div className="entries">
+          <div className="education-records">
+            <h3 className="teaching-heading">{strings.study}</h3>
+            {education.map(item => <article className="entry publication" key={item.title.en}>
+              <div className="entry-meta">{item.period[locale]} · {item.institution[locale]}</div>
+              <h3>{item.title[locale]}</h3>
+              <p>{item.details[locale]}</p>
+            </article>)}
+          </div>
           {milestones.map(item => <article className="entry result" key={item.label.en}>
             <span className="year">{item.year}</span>
             <div>
@@ -185,7 +222,7 @@ export function Portfolio({ locale }) {
               <p>{item.text[locale]}</p>
               <div className="link-row">
                 {item.href && <Link className="text-link" href={item.href}>{strings.project}</Link>}
-                {item.docs?.map(doc => <DocumentLink key={doc.file} doc={doc} locale={locale} strings={strings}/>)}
+                {item.docs?.map(doc => <DocumentLink key={doc.file} doc={doc} locale={locale}/>)}
               </div>
             </div>
           </article>)}
@@ -193,7 +230,7 @@ export function Portfolio({ locale }) {
       </Section>
       {privateDraft && <Section id="documents" title={strings.archive} highlight>
         <ul className="archive-list">
-          {additionalDocuments.map(doc => <li key={doc.file}><DocumentLink doc={doc} locale={locale} strings={strings}/></li>)}
+          {additionalDocuments.filter(doc => resolvePrivate(doc.file)).map(doc => <li key={doc.file}><DocumentLink doc={doc} locale={locale}/></li>)}
         </ul>
       </Section>}
     </main>
