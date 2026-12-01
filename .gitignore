@@ -1,0 +1,8 @@
+node_modules/
+.next/
+out/
+out-local/
+private-documents/
+public/private-pdfs/
+.env*
+.DS_Store

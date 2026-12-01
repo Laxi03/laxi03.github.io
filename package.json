@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "scripts": {
+    "dev": "node scripts/run.mjs dev",
+    "build": "node scripts/run.mjs build",
+    "build:local": "node scripts/run.mjs build-local"
+  },
+  "name": "academic-portfolio",
+  "version": "0.1.0",
+  "private": true
+}
