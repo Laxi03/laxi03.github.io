@@ -54,17 +54,17 @@ const assessmentTitle = {
   en: 'Adaptive mathematics entry assessment and the revised National Core Curriculum',
   hu: 'Az új Nemzeti Alaptanterv által implikált változások hatásainak vizsgálata adaptív, bemeneti mérőteszt segítségével',
 };
-const assessmentPaper = { file: 'tdk-assessment-2024.pdf', label: { hu: 'Dolgozat PDF', en: 'Paper PDF' } };
+const assessmentPaper = { file: 'tdk-assessment-2024.pdf', public: true, label: { hu: 'Dolgozat PDF', en: 'Paper PDF' } };
 
 const assessmentSupervisor = { en: 'Dr. Brigitta Szilágyi', hu: 'Dr. Szilágyi Brigitta' };
 const drivesSupervisor = { en: 'Nándor Szécsényi', hu: 'Szécsényi Nándor' };
 
 export const awards = [
-  { year: 2026, venue: 'BME VIK TDK', supervisor: drivesSupervisor, language: 'en', award: 'third', result: { en: 'Third place', hu: 'III. helyezés' }, title: { en: 'Reinforcement learning for electric-drive speed control', hu: 'Megerősítéses tanulás villamos hajtások fordulatszám-szabályozásában' }, href: tdk + '/conference/VIK/2026/sessions/fizmod/paper/Megerositeses-tanulas-alkalmazasa-villamos', docs: [{ file: 'tdk-vik-2026.pdf', label: { hu: 'Dolgozat PDF', en: 'Paper PDF' } }, { file: 'tdk-vik-2026-slides.pdf', label: { hu: 'Előadásdiák PDF', en: 'Slides PDF' } }] },
-  { year: 2026, venue: 'BME TTK TDK', supervisor: assessmentSupervisor, language: 'hu', award: 'third', result: { en: 'Third place', hu: 'III. helyezés' }, title: { en: 'Sticky Floors and Glass Ceilings: Academic Mobility and Structural Barriers in Higher Education', hu: 'Ragadós padló és plafon: tanulmányi mobilitás és strukturális beragadás a felsőoktatásban' }, href: tdk + '/conference/TTK/2026/sessions/kogtudorvfiz/paper/Ragados-padlo-es-uvegplafon-tanulmanyi', docs: [{ file: 'tdk-ttk-2026.pdf', label: { hu: 'Dolgozat PDF', en: 'Paper PDF' } }, { file: 'tdk-ttk-2026-slides.pdf', label: { hu: 'Előadásdiák PDF', en: 'Slides PDF' } }] },
-  { year: 2025, venue: '37. OTDK', supervisor: assessmentSupervisor, language: 'hu', award: 'special', result: { en: 'Jury special prize', hu: 'Zsűri különdíja' }, title: assessmentTitle, pdf: 'otdk-2025-results.pdf#page=3', docs: [assessmentPaper, { file: 'otdk-2025-slides.pdf', label: { hu: 'Előadásdiák PDF', en: 'Slides PDF' } }] },
-  { year: 2025, venue: 'BME GPK TDK', supervisor: drivesSupervisor, language: 'en', award: 'commendation', result: { en: 'Award', hu: 'Jutalom' }, title: { en: 'Simulation of Controlled Electric Drives in a Python-Based Environment', hu: 'Szabályozott villamos hajtások szimulációja Python alapú környezetben' }, href: tdk + '/conference/GPK/2025/sessions/mechatronika/paper/Szabalyozott-villamos-hajtasok-szimulacioja-3', docs: [{ file: 'tdk-drives-2025.pdf', label: { hu: 'Dolgozat PDF', en: 'Paper PDF' } }] },
-  { year: 2024, venue: 'BME TTK TDK', supervisor: assessmentSupervisor, language: 'hu', award: 'first', result: { en: 'First place', hu: 'I. helyezés' }, title: assessmentTitle, href: tdk + '/conference/TTK/2024/sessions/cognitivescience/paper/Az-uj-Nemzeti-Alaptanterv-altal-implikalt', docs: [assessmentPaper, { file: 'tdk-assessment-2024-slides.pdf', label: { hu: 'Előadásdiák PDF', en: 'Slides PDF' } }] },
+  { year: 2026, venue: 'BME VIK TDK', supervisor: drivesSupervisor, language: 'en', award: 'third', result: { en: 'Third place', hu: 'III. helyezés' }, title: { en: 'Reinforcement learning for electric-drive speed control', hu: 'Megerősítéses tanulás villamos hajtások fordulatszám-szabályozásában' }, href: tdk + '/conference/VIK/2026/sessions/fizmod/paper/Megerositeses-tanulas-alkalmazasa-villamos', docs: [{ file: 'tdk-vik-2026.pdf', public: true, label: { hu: 'Dolgozat PDF', en: 'Paper PDF' } }, { file: 'tdk-vik-2026-slides.pdf', public: true, label: { hu: 'Előadásdiák PDF', en: 'Slides PDF' } }] },
+  { year: 2026, venue: 'BME TTK TDK', supervisor: assessmentSupervisor, language: 'hu', award: 'third', result: { en: 'Third place', hu: 'III. helyezés' }, title: { en: 'Sticky Floors and Glass Ceilings: Academic Mobility and Structural Barriers in Higher Education', hu: 'Ragadós padló és plafon: tanulmányi mobilitás és strukturális beragadás a felsőoktatásban' }, href: tdk + '/conference/TTK/2026/sessions/kogtudorvfiz/paper/Ragados-padlo-es-uvegplafon-tanulmanyi', docs: [{ file: 'tdk-ttk-2026.pdf', public: true, label: { hu: 'Dolgozat PDF', en: 'Paper PDF' } }, { file: 'tdk-ttk-2026-slides.pdf', public: true, label: { hu: 'Előadásdiák PDF', en: 'Slides PDF' } }] },
+  { year: 2025, venue: '37. OTDK', supervisor: assessmentSupervisor, language: 'hu', award: 'special', result: { en: 'Jury special prize', hu: 'Zsűri különdíja' }, title: assessmentTitle, pdf: 'otdk-2025-results.pdf#page=3', docs: [assessmentPaper, { file: 'otdk-2025-slides.pdf', public: true, label: { hu: 'Előadásdiák PDF', en: 'Slides PDF' } }] },
+  { year: 2025, venue: 'BME GPK TDK', supervisor: drivesSupervisor, language: 'en', award: 'commendation', result: { en: 'Award', hu: 'Jutalom' }, title: { en: 'Simulation of Controlled Electric Drives in a Python-Based Environment', hu: 'Szabályozott villamos hajtások szimulációja Python alapú környezetben' }, href: tdk + '/conference/GPK/2025/sessions/mechatronika/paper/Szabalyozott-villamos-hajtasok-szimulacioja-3', docs: [{ file: 'tdk-drives-2025.pdf', public: true, label: { hu: 'Dolgozat PDF', en: 'Paper PDF' } }] },
+  { year: 2024, venue: 'BME TTK TDK', supervisor: assessmentSupervisor, language: 'hu', award: 'first', result: { en: 'First place', hu: 'I. helyezés' }, title: assessmentTitle, href: tdk + '/conference/TTK/2024/sessions/cognitivescience/paper/Az-uj-Nemzeti-Alaptanterv-altal-implikalt', docs: [assessmentPaper, { file: 'tdk-assessment-2024-slides.pdf', public: true, label: { hu: 'Előadásdiák PDF', en: 'Slides PDF' } }] },
 ];
 
 export const engineering = [
@@ -75,8 +75,8 @@ export const engineering = [
     title: { en: 'Simulation of Controlled Electric Drives in a Python-Based Environment', hu: 'Szabályozott villamos hajtások szimulációja Python alapú környezetben' },
     text: { en: 'Python simulations of DC and permanent-magnet synchronous motor drives, with classical and reinforcement-learning control.', hu: 'Egyenáramú és állandómágneses szinkronmotoros hajtások Python-szimulációja klasszikus és megerősítéses tanuláson alapuló szabályozással.' },
     docs: [
-      { label: { en: 'Thesis PDF', hu: 'Szakdolgozat PDF' }, file: 'bsc-thesis.pdf' },
-      { label: { en: 'Slides PDF', hu: 'Előadásdiák PDF' }, file: 'bsc-thesis-slides.pdf' },
+      { label: { en: 'Thesis PDF', hu: 'Szakdolgozat PDF' }, file: 'bsc-thesis.pdf', public: true },
+      { label: { en: 'Slides PDF', hu: 'Előadásdiák PDF' }, file: 'bsc-thesis-slides.pdf', public: true },
     ],
   },
   {
@@ -86,8 +86,8 @@ export const engineering = [
     title: { en: 'Application of Reinforcement Learning in Electric Drive Control', hu: 'Megerősítéses tanulás alkalmazása villamos hajtások szabályozásában' },
     text: { en: 'An investigation of reinforcement learning for electric-drive control, including permanent-magnet synchronous motors.', hu: 'A megerősítéses tanulás vizsgálata villamos hajtások, köztük állandómágneses szinkronmotorok szabályozásában.' },
     docs: [
-      { label: { en: 'Report PDF', hu: 'Beszámoló PDF' }, file: 'project-lab-1.pdf' },
-      { label: { en: 'Slides PDF', hu: 'Előadásdiák PDF' }, file: 'project-lab-1-slides.pdf' },
+      { label: { en: 'Report PDF', hu: 'Beszámoló PDF' }, file: 'project-lab-1.pdf', public: true },
+      { label: { en: 'Slides PDF', hu: 'Előadásdiák PDF' }, file: 'project-lab-1-slides.pdf', public: true },
     ],
   },
   {
@@ -96,7 +96,7 @@ export const engineering = [
     tag: { en: 'Project Laboratory II · 2026', hu: 'Önálló laboratórium II. · 2026' },
     title: { en: 'Investigating Exploration in Reinforcement Learning-Based Control', hu: 'Felfedezési stratégiák vizsgálata megerősítéses tanuláson alapuló szabályozásban' },
     text: { en: 'Exploration strategies for reinforcement-learning-based speed control of DC and permanent-magnet synchronous motors.', hu: 'Felfedezési stratégiák egyenáramú és állandómágneses szinkronmotorok megerősítéses tanuláson alapuló fordulatszám-szabályozásához.' },
-    docs: [{ label: { en: 'Report PDF', hu: 'Beszámoló PDF' }, file: 'project-lab-2.pdf' }],
+    docs: [{ label: { en: 'Report PDF', hu: 'Beszámoló PDF' }, file: 'project-lab-2.pdf', public: true }],
   },
 ];
 

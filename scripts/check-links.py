@@ -17,10 +17,7 @@ class Page(HTMLParser):
 
 root = Path(__file__).resolve().parents[1]
 private_names = {p.name for p in (root / 'private-documents').glob('*.pdf')}
-# The same submitted paper is linked from the 2024 TTK and 2025 OTDK records.
 expected_local_counts = Counter(private_names)
-if 'tdk-assessment-2024.pdf' in private_names:
-    expected_local_counts['tdk-assessment-2024.pdf'] = 2
 errors = []
 for name in ('out', 'out-local'):
     export = root / name

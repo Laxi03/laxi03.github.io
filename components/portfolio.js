@@ -89,8 +89,8 @@ function LanguageBadge({ language, locale }) {
 }
 
 function DocumentLink({ doc, locale }) {
-  const local = resolvePrivate(doc.file);
-  return local && <Link className="text-link" href={local}>{doc.label[locale]}</Link>;
+  const href = doc.public ? base + '/pdf/' + doc.file : resolvePrivate(doc.file);
+  return href && <Link className="text-link" href={href}>{doc.label[locale]}</Link>;
 }
 
 function AwardBadge({ item, locale }) {
