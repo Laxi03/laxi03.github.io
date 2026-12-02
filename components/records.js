@@ -50,35 +50,49 @@ export const papers = [
 ];
 
 const tdk = 'https://tdk.bme.hu';
+const assessmentTitle = {
+  en: 'Adaptive mathematics entry assessment and the revised National Core Curriculum',
+  hu: 'Az új Nemzeti Alaptanterv által implikált változások hatásainak vizsgálata adaptív, bemeneti mérőteszt segítségével',
+};
+const assessmentPaper = { file: 'tdk-assessment-2024.pdf', label: { hu: 'Dolgozat PDF', en: 'Paper PDF' } };
+
+const assessmentSupervisor = { en: 'Dr. Brigitta Szilágyi', hu: 'Dr. Szilágyi Brigitta' };
+const drivesSupervisor = { en: 'Nándor Szécsényi', hu: 'Szécsényi Nándor' };
 
 export const awards = [
-  { year: 2026, venue: 'BME VIK TDK', award: 'third', result: { en: 'Third place', hu: 'III. helyezés' }, title: { en: 'Reinforcement learning for electric-drive speed control', hu: 'Megerősítéses tanulás villamos hajtások fordulatszám-szabályozásában' }, mentor: { en: 'Nándor Szécsényi', hu: 'Szécsényi Nándor' }, href: tdk + '/conference/VIK/2026/sessions/fizmod/paper/Megerositeses-tanulas-alkalmazasa-villamos', localPaper: 'tdk-vik-2026.pdf' },
-  { year: 2026, venue: 'BME TTK TDK', award: 'third', result: { en: 'Third place', hu: 'III. helyezés' }, title: { en: 'Sticky Floors and Glass Ceilings: Academic Mobility and Structural Barriers in Higher Education', hu: 'Ragadós padló és üvegplafon: tanulmányi mobilitás és strukturális beragadás a felsőoktatásban' }, mentor: { en: 'Brigitta Szilágyi', hu: 'Szilágyi Brigitta' }, href: tdk + '/conference/TTK/2026/sessions/kogtudorvfiz/paper/Ragados-padlo-es-uvegplafon-tanulmanyi', localPaper: 'tdk-ttk-2026.pdf' },
-  { year: 2025, venue: '37. OTDK', award: 'special', result: { en: 'Jury special prize', hu: 'Zsűri különdíja' }, title: { en: 'Adaptive mathematics entry assessment and the revised National Core Curriculum', hu: 'Adaptív matematikai bemeneti mérés és az új Nemzeti alaptanterv' }, mentor: { en: 'Brigitta Szilágyi', hu: 'Szilágyi Brigitta' }, pdf: 'otdk-2025-results.pdf#page=3' },
-  { year: 2025, venue: 'BME GPK TDK', award: 'commendation', result: { en: 'Award', hu: 'Jutalom' }, title: { en: 'Simulation of Controlled Electric Drives in a Python-Based Environment', hu: 'Szabályozott villamos hajtások szimulációja Python alapú környezetben' }, mentor: { en: 'Nándor Szécsényi', hu: 'Szécsényi Nándor' }, href: tdk + '/conference/GPK/2025/sessions/mechatronika/paper/Szabalyozott-villamos-hajtasok-szimulacioja-3', localPaper: 'tdk-drives-2025.pdf' },
-  { year: 2024, venue: 'BME TTK TDK', award: 'first', result: { en: 'First place', hu: 'I. helyezés' }, title: { en: 'Adaptive mathematics entry assessment and the revised National Core Curriculum', hu: 'Az új Nemzeti Alaptanterv által implikált változások hatásainak vizsgálata adaptív, bemeneti mérőteszt segítségével' }, mentor: { en: 'Brigitta Szilágyi', hu: 'Szilágyi Brigitta' }, href: tdk + '/conference/TTK/2024/sessions/cognitivescience/paper/Az-uj-Nemzeti-Alaptanterv-altal-implikalt', localPaper: 'tdk-assessment-2024.pdf' },
+  { year: 2026, venue: 'BME VIK TDK', supervisor: drivesSupervisor, language: 'en', award: 'third', result: { en: 'Third place', hu: 'III. helyezés' }, title: { en: 'Reinforcement learning for electric-drive speed control', hu: 'Megerősítéses tanulás villamos hajtások fordulatszám-szabályozásában' }, href: tdk + '/conference/VIK/2026/sessions/fizmod/paper/Megerositeses-tanulas-alkalmazasa-villamos', docs: [{ file: 'tdk-vik-2026.pdf', label: { hu: 'Dolgozat PDF', en: 'Paper PDF' } }, { file: 'tdk-vik-2026-slides.pdf', label: { hu: 'Előadásdiák PDF', en: 'Slides PDF' } }] },
+  { year: 2026, venue: 'BME TTK TDK', supervisor: assessmentSupervisor, language: 'hu', award: 'third', result: { en: 'Third place', hu: 'III. helyezés' }, title: { en: 'Sticky Floors and Glass Ceilings: Academic Mobility and Structural Barriers in Higher Education', hu: 'Ragadós padló és plafon: tanulmányi mobilitás és strukturális beragadás a felsőoktatásban' }, href: tdk + '/conference/TTK/2026/sessions/kogtudorvfiz/paper/Ragados-padlo-es-uvegplafon-tanulmanyi', docs: [{ file: 'tdk-ttk-2026.pdf', label: { hu: 'Dolgozat PDF', en: 'Paper PDF' } }, { file: 'tdk-ttk-2026-slides.pdf', label: { hu: 'Előadásdiák PDF', en: 'Slides PDF' } }] },
+  { year: 2025, venue: '37. OTDK', supervisor: assessmentSupervisor, language: 'hu', award: 'special', result: { en: 'Jury special prize', hu: 'Zsűri különdíja' }, title: assessmentTitle, pdf: 'otdk-2025-results.pdf#page=3', docs: [assessmentPaper, { file: 'otdk-2025-slides.pdf', label: { hu: 'Előadásdiák PDF', en: 'Slides PDF' } }] },
+  { year: 2025, venue: 'BME GPK TDK', supervisor: drivesSupervisor, language: 'en', award: 'commendation', result: { en: 'Award', hu: 'Jutalom' }, title: { en: 'Simulation of Controlled Electric Drives in a Python-Based Environment', hu: 'Szabályozott villamos hajtások szimulációja Python alapú környezetben' }, href: tdk + '/conference/GPK/2025/sessions/mechatronika/paper/Szabalyozott-villamos-hajtasok-szimulacioja-3', docs: [{ file: 'tdk-drives-2025.pdf', label: { hu: 'Dolgozat PDF', en: 'Paper PDF' } }] },
+  { year: 2024, venue: 'BME TTK TDK', supervisor: assessmentSupervisor, language: 'hu', award: 'first', result: { en: 'First place', hu: 'I. helyezés' }, title: assessmentTitle, href: tdk + '/conference/TTK/2024/sessions/cognitivescience/paper/Az-uj-Nemzeti-Alaptanterv-altal-implikalt', docs: [assessmentPaper, { file: 'tdk-assessment-2024-slides.pdf', label: { hu: 'Előadásdiák PDF', en: 'Slides PDF' } }] },
 ];
 
 export const engineering = [
   {
+    language: 'en',
+    supervisor: drivesSupervisor,
     tag: { en: 'BSc thesis · January 2026', hu: 'BSc-szakdolgozat · 2026. január' },
     title: { en: 'Simulation of Controlled Electric Drives in a Python-Based Environment', hu: 'Szabályozott villamos hajtások szimulációja Python alapú környezetben' },
     text: { en: 'Python simulations of DC and permanent-magnet synchronous motor drives, with classical and reinforcement-learning control.', hu: 'Egyenáramú és állandómágneses szinkronmotoros hajtások Python-szimulációja klasszikus és megerősítéses tanuláson alapuló szabályozással.' },
     docs: [
       { label: { en: 'Thesis PDF', hu: 'Szakdolgozat PDF' }, file: 'bsc-thesis.pdf' },
-      { label: { en: 'Slides PDF', hu: 'Diák PDF' }, file: 'bsc-thesis-slides.pdf' },
+      { label: { en: 'Slides PDF', hu: 'Előadásdiák PDF' }, file: 'bsc-thesis-slides.pdf' },
     ],
   },
   {
+    language: 'en',
+    supervisor: drivesSupervisor,
     tag: { en: 'Project Laboratory I · 2026', hu: 'Önálló laboratórium I. · 2026' },
     title: { en: 'Application of Reinforcement Learning in Electric Drive Control', hu: 'Megerősítéses tanulás alkalmazása villamos hajtások szabályozásában' },
     text: { en: 'An investigation of reinforcement learning for electric-drive control, including permanent-magnet synchronous motors.', hu: 'A megerősítéses tanulás vizsgálata villamos hajtások, köztük állandómágneses szinkronmotorok szabályozásában.' },
     docs: [
       { label: { en: 'Report PDF', hu: 'Beszámoló PDF' }, file: 'project-lab-1.pdf' },
-      { label: { en: 'Slides PDF', hu: 'Diák PDF' }, file: 'project-lab-1-slides.pdf' },
+      { label: { en: 'Slides PDF', hu: 'Előadásdiák PDF' }, file: 'project-lab-1-slides.pdf' },
     ],
   },
   {
+    language: 'en',
+    supervisor: drivesSupervisor,
     tag: { en: 'Project Laboratory II · 2026', hu: 'Önálló laboratórium II. · 2026' },
     title: { en: 'Investigating Exploration in Reinforcement Learning-Based Control', hu: 'Felfedezési stratégiák vizsgálata megerősítéses tanuláson alapuló szabályozásban' },
     text: { en: 'Exploration strategies for reinforcement-learning-based speed control of DC and permanent-magnet synchronous motors.', hu: 'Felfedezési stratégiák egyenáramú és állandómágneses szinkronmotorok megerősítéses tanuláson alapuló fordulatszám-szabályozásához.' },
@@ -97,52 +111,32 @@ export const education = [
     period: { en: 'September 2022 – January 2026', hu: '2022. szeptember – 2026. január' },
     title: { en: 'BSc in Mechatronics Engineering', hu: 'Mechatronikai mérnöki BSc' },
     institution: { en: 'BME · Faculty of Mechanical Engineering', hu: 'BME · Gépészmérnöki Kar' },
-    details: { en: 'Degree awarded in January 2026. Specialization: Smart Device Design.', hu: 'A diplomámat 2026 januárjában szereztem. Specializáció: Okos eszközök tervezése.' },
+    details: { en: 'Degree awarded in January 2026, summa cum laude. Specialization: Smart Device Design.', hu: 'Az oklevelemet 2026 januárjában szereztem. Az oklevél minősítése kiváló. Specializáció: Okos eszközök tervezése.' },
+  },
+  {
+    period: { en: 'Through May 2022', hu: '2022 májusáig' },
+    title: { en: 'International Baccalaureate Diploma Programme - IBDP - 42/45', hu: 'Nemzetközi érettségi program - IBDP - 42/45' },
+    institution: { en: 'Tóth Árpád Gimnázium, Debrecen', hu: 'Tóth Árpád Gimnázium, Debrecen' },
   },
 ];
 
 export const milestones = [
-  { year: 2025, label: { en: 'EELISA GENIUS · Madrid', hu: 'EELISA GENIUS · Madrid' }, text: { en: 'Participated in the Final Interdisciplinary Contest at Universidad Politécnica de Madrid, 19–20 June.', hu: 'Részt vettem a projekt interdiszciplináris döntőjén a Madridi Műszaki Egyetemen, június 19–20-án.' }, href: 'https://eelisa.eu/sseries-genius-event/' },
-  { year: 2023, label: { en: 'WOME(S)N · Bucharest', hu: 'WOME(S)N · Bukarest' }, text: { en: 'Presented “Development and Application of Educational Materials Supported by New Learning Theory Results” with Tibor Sándor at Politehnica Bucharest on 5 October. An activity of EELISA’s SSERIES community coordinated by Antonela Toma.', hu: 'Október 5-én a bukaresti Politehnica Egyetemen mutattam be a Sándor Tiborral közös, új tanuláselméleti eredményekre épülő oktatási anyagfejlesztésről szóló előadást. A programot az EELISA SSERIES közössége szervezte, Antonela Toma koordinálásával.' }, href: 'https://eelisa.eu/results-of-the-2nd-eelisa-joint-call-announced/', docs: [{ label: { en: 'Slides PDF', hu: 'Diák PDF' }, file: 'eelisa-2023-slides.pdf' }, { label: { en: 'EELISA credential PDF', hu: 'EELISA-tanúsítvány PDF' }, file: 'eelisa-credential.pdf' }] },
-  { year: 2022, label: { en: 'International Baccalaureate Diploma Programme', hu: 'Nemzetközi érettségi program' }, text: { en: 'Attended the IB Diploma Programme at Tóth Árpád Gimnázium, Debrecen, through May 2022.', hu: '2022 májusáig a debreceni Tóth Árpád Gimnázium nemzetközi érettségi programjában tanultam.' } },
+  { year: 2025, languages: ['en', 'es'], label: { en: 'EELISA GENIUS · UPM · Madrid', hu: 'EELISA GENIUS · UPM · Madrid' }, text: { en: 'Participated in the Final Interdisciplinary Contest at Universidad Politécnica de Madrid, 19–20 June.', hu: 'Részt vettem a projekt interdiszciplináris döntőjén a Madridi Műszaki Egyetemen, június 19–20-án.' }, href: 'https://eelisa.eu/sseries-genius-event/' },
+  { year: 2023, languages: ['en'], label: { en: 'WOME(S)N · UPB · Bucharest', hu: 'WOME(S)N · UPB · Bukarest' }, text: { en: 'Presented “Development and Application of Educational Materials Supported by New Learning Theory Results” with Tibor Sándor at Politehnica Bucharest on 5 October. An activity of EELISA’s SSERIES community coordinated by Antonela Toma.', hu: 'Október 5-én a bukaresti Politehnica Egyetemen mutattam be a Sándor Tiborral közös, új tanuláselméleti eredményekre épülő oktatási anyagfejlesztésről szóló előadást. A programot az EELISA SSERIES közössége szervezte, Antonela Toma koordinálásával.' }, href: 'https://eelisa.eu/results-of-the-2nd-eelisa-joint-call-announced/', docs: [{ label: { en: 'Slides PDF', hu: 'Előadásdiák PDF' }, file: 'eelisa-2023-slides.pdf' }, { label: { en: 'EELISA credential PDF', hu: 'EELISA-tanúsítvány PDF' }, file: 'eelisa-credential.pdf' }] },
+  {
+    year: 2023,
+    languages: ['en'],
+    label: { en: 'First EELISA International Conference · UPB · Bucharest', hu: 'Első nemzetközi EELISA-konferencia · UPB · Bukarest' },
+    text: {
+      en: 'Attended as a participant at Politehnica Bucharest, 4–6 October.',
+      hu: 'Résztvevőként voltam jelen a bukaresti Politechnica Egyetemen, október 4–6. között.',
+    },
+    href: 'https://eelisa.eu/events/firsteelisaconference/',
+  },
 ];
 
 export const courses = [
-  { code: 'G1', href: 'https://szilagyi-math.hu/subjects/G1', pdf: 'mathematics-g1.pdf' },
-  { code: 'G2', href: 'https://szilagyi-math.hu/subjects/G2', pdf: 'mathematics-g2.pdf' },
+  { code: 'G1', href: 'https://szilagyi-math.hu/subjects/G1' },
+  { code: 'G2', href: 'https://szilagyi-math.hu/subjects/G2' },
   { code: 'G3', href: 'https://szilagyi-math.hu/subjects/G3' },
-];
-
-export const supplementaryCourses = [
-  {
-    title: { en: 'Bridging courses', hu: 'Felzárkóztató tárgyak' },
-    courses: [
-      { en: 'Mathematics G1F', hu: 'Matematika G1F', href: 'https://szilagyi-math.hu/subjects/G1F' },
-      { en: 'Mathematics G2F', hu: 'Matematika G2F' },
-      { en: 'Mathematics G3F', hu: 'Matematika G3F' },
-    ],
-  },
-  {
-    title: { en: 'Honours and elective courses', hu: 'Tehetséggondozó és választható tárgyak' },
-    courses: [
-      { en: 'Engineering Applications of Single-Variable Calculus', hu: 'Az egyváltozós analízis mérnöki alkalmazásai' },
-      { en: 'Engineering Applications of Multivariable Calculus', hu: 'A többváltozós analízis mérnöki alkalmazásai' },
-      { en: 'Geometry of Curves, Surfaces, and Transformations for Engineers', hu: 'Görbék, felületek és transzformációk geometriája mérnököknek' },
-      { en: 'Engineering Applications of Differential Equations and Vector Calculus I', hu: 'A differenciálegyenletek és a vektoranalízis mérnöki alkalmazásai 1' },
-      { en: 'Engineering Applications of Differential Equations and Vector Calculus II', hu: 'A differenciálegyenletek és a vektoranalízis mérnöki alkalmazásai 2' },
-      { en: 'Engineering Applications of Probability and Statistics I', hu: 'A valószínűségszámítás és a statisztika mérnöki alkalmazásai 1' },
-      { en: 'Mathematics G4', hu: 'Matematika G4' },
-    ],
-  },
-];
-
-export const additionalDocuments = [
-  { label: { en: '2026 VIK TDK paper', hu: '2026. évi VIK TDK-dolgozat' }, file: 'tdk-vik-2026.pdf' },
-  { label: { en: '2026 VIK TDK slides', hu: '2026. évi VIK TDK-előadás' }, file: 'tdk-vik-2026-slides.pdf' },
-  { label: { en: '2026 TTK TDK paper', hu: '2026. évi TTK TDK-dolgozat' }, file: 'tdk-ttk-2026.pdf' },
-  { label: { en: '2026 TTK TDK slides', hu: '2026. évi TTK TDK-előadás' }, file: 'tdk-ttk-2026-slides.pdf' },
-  { label: { en: '2025 electric drives TDK paper', hu: '2025. évi villamos hajtások TDK-dolgozat' }, file: 'tdk-drives-2025.pdf' },
-  { label: { en: '2025 electric drives TDK slides', hu: '2025. évi villamos hajtások TDK-előadás' }, file: 'tdk-drives-2025-slides.pdf' },
-  { label: { en: '2024 adaptive assessment TDK paper', hu: '2024. évi adaptív mérési TDK-dolgozat' }, file: 'tdk-assessment-2024.pdf' },
-  { label: { en: '2024 adaptive assessment TDK slides', hu: '2024. évi adaptív mérési TDK-előadás' }, file: 'tdk-assessment-2024-slides.pdf' },
 ];
