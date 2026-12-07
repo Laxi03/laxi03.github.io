@@ -1,7 +1,7 @@
 export const dynamic = 'force-static';
 
 export default function sitemap() {
-  const origin = process.env.NEXT_PUBLIC_SITE_URL || 'https://laxi03.github.io';
+  const origin = process.env.NEXT_PUBLIC_SITE_URL || 'https://laszloakoskun.hu';
   const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
   const languages = {
     hu: new URL(base + '/hu/', origin).href,

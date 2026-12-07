@@ -22,7 +22,7 @@ errors = []
 for name in ('out', 'out-local'):
     export = root / name
     base = os.environ.get('NEXT_PUBLIC_BASE_PATH', '').rstrip('/') if name == 'out' else ''
-    origin = os.environ.get('NEXT_PUBLIC_SITE_URL', 'https://laxi03.github.io').rstrip('/')
+    origin = os.environ.get('NEXT_PUBLIC_SITE_URL', 'https://laszloakoskun.hu').rstrip('/')
     parsed = {}
     local_counts = {}
     if name == 'out':

@@ -34,4 +34,4 @@ NEXT_PUBLIC_BASE_PATH=/repo npm run build
 
 A Pages-archívum a build során létrejött `out/` tartalma. A projekt `.nojekyll` fájlt is tartalmaz a Next.js statikus fájljaihoz. A helyi, privát export az `out-local/` mappában van.
 
-A kanonikus, hreflang és Open Graph URL-ekhez a `NEXT_PUBLIC_SITE_URL` értéke a webhely eredete legyen (alapérték: `https://laxi03.github.io`). A repó útvonalát külön a `NEXT_PUBLIC_BASE_PATH` adja meg.
+A kanonikus, hreflang és Open Graph URL-ekhez a `NEXT_PUBLIC_SITE_URL` értéke a webhely eredete legyen (alapérték: `https://laszloakoskun.hu`). A repó útvonalát külön a `NEXT_PUBLIC_BASE_PATH` adja meg.

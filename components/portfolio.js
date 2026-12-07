@@ -278,7 +278,7 @@ export function Portfolio({ locale }) {
   </>;
 }
 
-const metadataBase = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://laxi03.github.io');
+const metadataBase = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://laszloakoskun.hu');
 const localizedUrl = locale => new URL(base + '/' + locale + '/', metadataBase);
 
 export function metadataFor(locale) {

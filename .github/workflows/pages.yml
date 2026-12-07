@@ -26,7 +26,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          NEXT_PUBLIC_SITE_URL: https://laxi03.github.io
+          NEXT_PUBLIC_SITE_URL: https://laszloakoskun.hu
       - name: Check published files
         run: |
           test -f out/sitemap.xml
