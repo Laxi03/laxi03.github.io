@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { awards, courses, education, engineering, milestones, papers, profiles } from './records';
+import { awards, contact, courses, education, engineering, milestones, papers, profiles } from './records';
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
 const privateDraft = process.env.PORTFOLIO_LOCAL_DOCUMENTS === '1';
@@ -8,7 +8,7 @@ const privateDraft = process.env.PORTFOLIO_LOCAL_DOCUMENTS === '1';
 const copy = {
   en: {
     name: 'László Ákos Kun', shortName: 'László Á. Kun', skip: 'Skip to content',
-    nav: ['Education', 'Publications', 'Research', 'Awards', 'Teaching', 'International', 'About me'],
+    nav: ['Publications', 'Awards', 'Projects', 'Teaching', 'Education', 'International', 'Contact'],
     intro: 'I work on electric-drive control and engineering education at the Budapest University of Technology and Economics.',
     jump: 'Explore my research', pubJump: 'Browse publications',
     researchAreas: 'Research areas',
@@ -16,7 +16,11 @@ const copy = {
       ['Electric drives', 'Motor simulation, speed control, and reinforcement learning.'],
       ['Engineering education', 'Adaptive assessment, academic mobility, and student success.'],
     ],
-    publications: 'Publications', research: 'Engineering projects', awards: 'Awards & SRS',
+    publications: 'Publications', research: 'Engineering projects', awards: 'Awards & student research',
+    awardsNote: 'TDK is the student research conference of Hungarian universities; the national round is the OTDK.',
+    highlights: n => [[n.papers, 'conference papers'], [n.awards, 'student research awards'], ['1st', 'place, BME TTK TDK 2024'], ['5', 'semesters of teaching']],
+    highlightsLabel: 'Highlights', contactTitle: 'Contact', contactText: 'For research collaboration, teaching or speaking, write to me or connect on any of the profiles below.',
+    email: 'Email', cv: 'Download CV', figure: 'Figure from the work',
     teaching: 'Teaching', international: 'International projects', study: 'Education',
     thesis: 'Supervisor', paper: 'Paper PDF', proceedings: 'Proceedings', proceedingsSite: 'Proceedings portal',
     accepted: 'Accepted for publication', official: 'Official record', manuscript: 'Author manuscript PDF',
@@ -34,7 +38,7 @@ const copy = {
   },
   hu: {
     name: 'Kun László Ákos', shortName: 'Kun László Ákos', skip: 'Ugrás a tartalomra',
-    nav: ['Tanulmányok', 'Publikációk', 'Kutatás', 'Díjak', 'Oktatás', 'Nemzetközi', 'Rólam'],
+    nav: ['Publikációk', 'Díjak', 'Projektek', 'Oktatás', 'Tanulmányok', 'Nemzetközi', 'Kapcsolat'],
     intro: 'Villamos hajtások szabályozásával és mérnökképzési kutatással foglalkozom a Budapesti Műszaki és Gazdaságtudományi Egyetemen.',
     jump: 'Kutatási munkáim', pubJump: 'Publikációk megtekintése',
     researchAreas: 'Kutatási területek',
@@ -43,6 +47,10 @@ const copy = {
       ['Mérnökképzés', 'Adaptív mérés, tanulmányi mobilitás és hallgatói eredményesség.'],
     ],
     publications: 'Publikációk', research: 'Mérnöki projektek', awards: 'Díjak és TDK',
+    awardsNote: '',
+    highlights: n => [[n.papers, 'konferenciacikk'], [n.awards, 'TDK- és OTDK-díj'], ['I.', 'helyezés, BME TTK TDK 2024'], ['5', 'félév oktatás']],
+    highlightsLabel: 'Kiemelt eredmények', contactTitle: 'Kapcsolat', contactText: 'Kutatási együttműködés, oktatás vagy előadás ügyében írj nekem, vagy keress meg az alábbi profilokon.',
+    email: 'E-mail', cv: 'Önéletrajz letöltése', figure: 'Ábra a munkából',
     teaching: 'Oktatás', international: 'Nemzetközi projektek', study: 'Tanulmányok',
     thesis: 'Témavezető', paper: 'Cikk PDF', proceedings: 'Konferenciakötet', proceedingsSite: 'Kiadvány oldala',
     accepted: 'Közlésre elfogadva', official: 'Hivatalos eredmény', manuscript: 'Szerzői kézirat PDF',
@@ -60,7 +68,7 @@ const copy = {
   },
 };
 
-const sections = ['education', 'publications', 'research', 'awards', 'teaching', 'international', 'about'];
+const sections = ['publications', 'awards', 'research', 'teaching', 'education', 'international', 'contact'];
 
 function Link({ href, children, className = '' }) {
   const isDocument = /\.pdf(?:[?#]|$)/i.test(href);
@@ -73,20 +81,28 @@ function resolvePrivate(file) {
     ? base + '/private-pdfs/' + file : null;
 }
 
+const flags = {
+  hu: <><rect width="18" height="4" fill="#ce2939"/><rect y="4" width="18" height="4" fill="#fff"/><rect y="8" width="18" height="4" fill="#477050"/></>,
+  en: <><rect width="18" height="12" fill="#012169"/><path d="M0 0l18 12M18 0L0 12" stroke="#fff" strokeWidth="2.4"/><path d="M0 0l18 12M18 0L0 12" stroke="#c8102e" strokeWidth="1"/><path d="M9 0v12M0 6h18" stroke="#fff" strokeWidth="4"/><path d="M9 0v12M0 6h18" stroke="#c8102e" strokeWidth="2.2"/></>,
+  es: <><rect width="18" height="12" fill="#aa151b"/><rect y="3" width="18" height="6" fill="#f1bf00"/></>,
+};
 const languageBadges = {
-  hu: { flag: '🇭🇺', code: 'HUN', name: { hu: 'Magyar', en: 'Hungarian' } },
-  en: { flag: '🇬🇧', code: 'ENG', name: { hu: 'Angol', en: 'English' } },
-  es: { flag: '🇪🇸', code: 'ESP', name: { hu: 'Spanyol', en: 'Spanish' } },
+  hu: { code: 'HUN', name: { hu: 'Magyar', en: 'Hungarian' } },
+  en: { code: 'ENG', name: { hu: 'Angol', en: 'English' } },
+  es: { code: 'ESP', name: { hu: 'Spanyol', en: 'Spanish' } },
 };
 
 function LanguageBadge({ language, locale }) {
-  const { flag, code, name } = languageBadges[language];
+  const { code, name } = languageBadges[language];
   const label = name[locale];
   return <span className="award-badge language-badge" title={label}>
-    <span aria-hidden="true">{flag}</span>
+    <svg className="flag" viewBox="0 0 18 12" aria-hidden="true">{flags[language]}</svg>
     <abbr title={label}>{code}</abbr>
   </span>;
 }
+
+const cvHref = contact.cv && existsSync(join(process.cwd(), 'public', 'pdf', contact.cv)) ? base + '/pdf/' + contact.cv : null;
+const highlightCounts = { papers: papers.length, awards: awards.length };
 
 function DocumentLink({ doc, locale }) {
   const href = doc.public ? base + '/pdf/' + doc.file : resolvePrivate(doc.file);
@@ -137,6 +153,7 @@ export function Portfolio({ locale }) {
             <div className="hero-actions">
               <a className="action primary" href="#research">{strings.jump}</a>
               <a className="action secondary" href="#publications">{strings.pubJump}</a>
+              {cvHref && <Link className="action secondary" href={cvHref}>{strings.cv}</Link>}
             </div>
           </div>
           <aside className="areas" aria-label={strings.researchAreas}>
@@ -153,19 +170,17 @@ export function Portfolio({ locale }) {
       <div className="profiles">
         <div className="wrap profile-grid">
           {profiles.map(profile => <a key={profile.label} href={profile.href}>
-            <span>{locale === 'en' && profile.label === 'BME TDK' ? 'BME SRS' : profile.label}</span>{profile.label !== profile.detail && <span>{profile.detail}</span>}
+            <span>{profile.label}</span>{profile.label !== profile.detail && <span>{profile.detail}</span>}
           </a>)}
         </div>
       </div>
-      <Section id="education" title={strings.study}>
-        <div className="entries education-records">
-          {education.map(item => <article className="entry publication" key={item.title.en}>
-            <div className="entry-meta">{item.period[locale]} · {item.institution[locale]}</div>
-            <h3>{item.title[locale]}</h3>
-            {item.details && <p>{item.details[locale]}</p>}
-          </article>)}
+      <section className="highlights" aria-label={strings.highlightsLabel}>
+        <div className="wrap highlight-grid">
+          {strings.highlights(highlightCounts).map(([value, label]) => <div className="highlight" key={label}>
+            <strong>{value}</strong><span>{label}</span>
+          </div>)}
         </div>
-      </Section>
+      </section>
       <Section id="publications" title={strings.publications}>
         <div className="entries">
           {papers.map(paper => {
@@ -187,9 +202,27 @@ export function Portfolio({ locale }) {
           })}
         </div>
       </Section>
-      <Section id="research" title={strings.research} highlight>
+      <Section id="awards" title={strings.awards} highlight>
+        {strings.awardsNote && <p className="section-description">{strings.awardsNote}</p>}
+        <div className="entries">
+          {awards.map(item => <article className="entry result" key={item.venue + item.year + item.title.en}>
+            <span className="year">{item.year}</span>
+            <div>
+              <div className="entry-meta"><span>{item.venue}</span><AwardBadge item={item} locale={locale}/><LanguageBadge language={item.language} locale={locale}/></div>
+              <h3>{item.title[locale]}</h3>
+              <p className="mentor">{strings.thesis} · {item.supervisor[locale]}</p>
+              <div className="link-row">
+                <Link className="text-link" href={item.pdf ? base + '/pdf/' + item.pdf : item.href}>{strings.official}</Link>
+                {item.docs?.map(doc => <DocumentLink key={doc.file} doc={doc} locale={locale}/>)}
+              </div>
+            </div>
+          </article>)}
+        </div>
+      </Section>
+      <Section id="research" title={strings.research}>
         <div className="project-grid">
           {engineering.map(project => <article className="project" key={project.tag.en}>
+            {project.image && <img className={'project-figure' + (project.image.cover ? ' cover' : '')} src={base + '/img/' + project.image.file} alt={project.image.alt[locale]} loading="lazy" width={960} height={480}/>}
             <div className="entry-meta"><span>{project.tag[locale]}</span><LanguageBadge language={project.language} locale={locale}/></div>
             <h3>{project.title[locale]}</h3>
             <p>{project.text[locale]}</p>
@@ -197,22 +230,6 @@ export function Portfolio({ locale }) {
             <div className="link-row">
               {project.docs.map(doc => <DocumentLink key={doc.file} doc={doc} locale={locale}/>)}
               {project.links?.map(link => <Link key={link.label.en} className="text-link" href={link.path ? base + link.path : link.href}>{link.label[locale]}</Link>)}
-            </div>
-          </article>)}
-        </div>
-      </Section>
-      <Section id="awards" title={strings.awards}>
-        <div className="entries">
-          {awards.map(item => <article className="entry result" key={item.venue + item.year + item.title.en}>
-            <span className="year">{item.year}</span>
-            <div>
-              <div className="entry-meta"><span>{locale === 'en' ? item.venue.replace(/ TDK$/, ' SRS') : item.venue}</span><AwardBadge item={item} locale={locale}/><LanguageBadge language={item.language} locale={locale}/></div>
-              <h3>{item.title[locale]}</h3>
-              <p className="mentor">{strings.thesis} · {item.supervisor[locale]}</p>
-              <div className="link-row">
-                <Link className="text-link" href={item.pdf ? base + '/pdf/' + item.pdf : item.href}>{strings.official}</Link>
-                {item.docs?.map(doc => <DocumentLink key={doc.file} doc={doc} locale={locale}/>)}
-              </div>
             </div>
           </article>)}
         </div>
@@ -243,7 +260,16 @@ export function Portfolio({ locale }) {
           </div>
         </section>
       </Section>
-      <Section id="international" title={strings.international}>
+      <Section id="education" title={strings.study}>
+        <div className="entries education-records">
+          {education.map(item => <article className="entry publication" key={item.title.en}>
+            <div className="entry-meta">{item.period[locale]} · {item.institution[locale]}</div>
+            <h3>{item.title[locale]}</h3>
+            {item.details && <p>{item.details[locale]}</p>}
+          </article>)}
+        </div>
+      </Section>
+      <Section id="international" title={strings.international} highlight>
         <div className="entries">
           {milestones.map(item => <article className="entry result" key={item.label.en}>
             <span className="year">{item.year}</span>
@@ -261,7 +287,7 @@ export function Portfolio({ locale }) {
           </article>)}
         </div>
       </Section>
-      <Section id="about" title={strings.about} highlight>
+      <Section id="about" title={strings.about}>
         <p className="section-description">{strings.aboutText}</p>
         <h3 className="teaching-heading">{strings.languagesTitle}</h3>
         <dl className="about-languages">
@@ -272,6 +298,18 @@ export function Portfolio({ locale }) {
             </div>
           ))}
         </dl>
+      </Section>
+      <Section id="contact" title={strings.contactTitle} highlight>
+        <p className="section-description">{strings.contactText}</p>
+        <div className="contact-actions">
+          {contact.email && <a className="action primary" href={'mailto:' + contact.email}>{strings.email} · {contact.email}</a>}
+          {cvHref && <Link className="action secondary" href={cvHref}>{strings.cv}</Link>}
+        </div>
+        <div className="contact-grid">
+          {profiles.map(profile => <a className="course contact-card" key={profile.label} href={profile.href}>
+            <span>{profile.label}</span><span>{profile.detail}</span>
+          </a>)}
+        </div>
       </Section>
     </main>
     <footer><div className="wrap footer-inner">
