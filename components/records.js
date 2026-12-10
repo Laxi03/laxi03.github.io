@@ -78,7 +78,6 @@ export const engineering = [
     language: 'en',
     supervisor: drivesSupervisor,
     tag: { en: 'BSc thesis · January 2026', hu: 'BSc-szakdolgozat · 2026. január' },
-    image: { file: 'bsc-thesis.jpg', alt: { en: 'Simulated armature voltage, current, speed and torque of a DC drive', hu: 'Egyenáramú hajtás szimulált kapocsfeszültsége, árama, fordulatszáma és nyomatéka' } },
     title: { en: 'Simulation of Controlled Electric Drives in a Python-Based Environment', hu: 'Szabályozott villamos hajtások szimulációja Python alapú környezetben' },
     text: { en: 'Python simulations of DC and permanent-magnet synchronous motor drives, with classical and reinforcement-learning control.', hu: 'Egyenáramú és állandómágneses szinkronmotoros hajtások Python-szimulációja klasszikus és megerősítéses tanuláson alapuló szabályozással.' },
     docs: [
@@ -90,7 +89,6 @@ export const engineering = [
     language: 'en',
     supervisor: drivesSupervisor,
     tag: { en: 'Project Laboratory I · 2026', hu: 'Önálló laboratórium I. · 2026' },
-    image: { file: 'project-lab-1.jpg', alt: { en: 'RL current control of a PMSM under a 30% stator resistance change', hu: 'PMSM megerősítéses tanuláson alapuló áramszabályozása 30%-os állórész-ellenállás-változásnál' } },
     title: { en: 'Application of Reinforcement Learning in Electric Drive Control', hu: 'Megerősítéses tanulás alkalmazása villamos hajtások szabályozásában' },
     text: { en: 'An investigation of reinforcement learning for electric-drive control, including permanent-magnet synchronous motors.', hu: 'A megerősítéses tanulás vizsgálata villamos hajtások, köztük állandómágneses szinkronmotorok szabályozásában.' },
     docs: [
@@ -102,7 +100,6 @@ export const engineering = [
     language: 'en',
     supervisor: drivesSupervisor,
     tag: { en: 'Project Laboratory II · 2026', hu: 'Önálló laboratórium II. · 2026' },
-    image: { file: 'project-lab-2.jpg', alt: { en: 'Speed reversal of a DC motor with parameter mismatch: PI and PPO compared', hu: 'Paraméter-eltéréses egyenáramú motor fordulatszám-váltása: PI és PPO összehasonlítva' } },
     title: { en: 'Investigating Exploration in Reinforcement Learning-Based Control', hu: 'Felfedezési stratégiák vizsgálata megerősítéses tanuláson alapuló szabályozásban' },
     text: { en: 'Exploration strategies for reinforcement-learning-based speed control of DC and permanent-magnet synchronous motors.', hu: 'Felfedezési stratégiák egyenáramú és állandómágneses szinkronmotorok megerősítéses tanuláson alapuló fordulatszám-szabályozásához.' },
     docs: [
@@ -114,7 +111,6 @@ export const engineering = [
   {
     language: 'en',
     tag: { en: 'Open-source software · 2026', hu: 'Nyílt forráskódú szoftver · 2026' },
-    image: { file: 'podium.jpg', cover: true, alt: { en: 'Podium presenter view with timer, current and next slide, and notes', hu: 'A Podium előadói nézete időzítővel, aktuális és következő diával, jegyzetekkel' } },
     title: { en: 'Podium: presenter view for LaTeX Beamer', hu: 'Podium: előadói nézet LaTeX Beamer-prezentációkhoz' },
     text: { en: 'A macOS app and browser tool that shows a timer, the next slide and speaker notes hidden inside the PDF, while only the slides go to the projector.', hu: 'macOS-alkalmazás és böngészős eszköz, amely időzítőt, a következő diát és a PDF-be rejtett előadói jegyzeteket mutatja, miközben a projektorra csak a diák kerülnek.' },
     docs: [],

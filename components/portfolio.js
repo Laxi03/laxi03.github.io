@@ -222,7 +222,6 @@ export function Portfolio({ locale }) {
       <Section id="research" title={strings.research}>
         <div className="project-grid">
           {engineering.map(project => <article className="project" key={project.tag.en}>
-            {project.image && <img className={'project-figure' + (project.image.cover ? ' cover' : '')} src={base + '/img/' + project.image.file} alt={project.image.alt[locale]} loading="lazy" width={960} height={480}/>}
             <div className="entry-meta"><span>{project.tag[locale]}</span><LanguageBadge language={project.language} locale={locale}/></div>
             <h3>{project.title[locale]}</h3>
             <p>{project.text[locale]}</p>
