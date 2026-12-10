@@ -98,6 +98,17 @@ export const engineering = [
     text: { en: 'Exploration strategies for reinforcement-learning-based speed control of DC and permanent-magnet synchronous motors.', hu: 'Felfedezési stratégiák egyenáramú és állandómágneses szinkronmotorok megerősítéses tanuláson alapuló fordulatszám-szabályozásához.' },
     docs: [{ label: { en: 'Report PDF', hu: 'Beszámoló PDF' }, file: 'project-lab-2.pdf', public: true }],
   },
+  {
+    language: 'en',
+    tag: { en: 'Open-source software · 2026', hu: 'Nyílt forráskódú szoftver · 2026' },
+    title: { en: 'Podium: presenter view for LaTeX Beamer', hu: 'Podium: előadói nézet LaTeX Beamer-prezentációkhoz' },
+    text: { en: 'A macOS app and browser tool that shows a timer, the next slide and speaker notes hidden inside the PDF, while only the slides go to the projector.', hu: 'macOS-alkalmazás és böngészős eszköz, amely időzítőt, a következő diát és a PDF-be rejtett előadói jegyzeteket mutatja, miközben a projektorra csak a diák kerülnek.' },
+    docs: [],
+    links: [
+      { label: { en: 'Project page', hu: 'A projekt oldala' }, path: '/podium/' },
+      { label: { en: 'Source on GitHub', hu: 'Forráskód a GitHubon' }, href: 'https://github.com/Laxi03/podium' },
+    ],
+  },
 ];
 
 export const education = [

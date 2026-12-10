@@ -108,6 +108,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
 .project { display: flex; flex-direction: column; padding: 20px 21px; background: var(--paper); border: 1px solid var(--line); border-radius: 7px; }
 .project:first-child { grid-column: 1 / -1; padding-block: 24px; }
+.project-grid .project:last-child:nth-child(even) { grid-column: 1 / -1; }
 .project .link-row { margin-top: 12px; }
 .project .link-row:empty { display: none; }
 .section-description { margin-bottom: 21px; color: var(--dim); max-width: 65ch; }

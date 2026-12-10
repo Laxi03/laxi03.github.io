@@ -193,8 +193,11 @@ export function Portfolio({ locale }) {
             <div className="entry-meta"><span>{project.tag[locale]}</span><LanguageBadge language={project.language} locale={locale}/></div>
             <h3>{project.title[locale]}</h3>
             <p>{project.text[locale]}</p>
-            <p className="mentor">{strings.thesis} · {project.supervisor[locale]}</p>
-            <div className="link-row">{project.docs.map(doc => <DocumentLink key={doc.file} doc={doc} locale={locale}/>)}</div>
+            {project.supervisor && <p className="mentor">{strings.thesis} · {project.supervisor[locale]}</p>}
+            <div className="link-row">
+              {project.docs.map(doc => <DocumentLink key={doc.file} doc={doc} locale={locale}/>)}
+              {project.links?.map(link => <Link key={link.label.en} className="text-link" href={link.path ? base + link.path : link.href}>{link.label[locale]}</Link>)}
+            </div>
           </article>)}
         </div>
       </Section>

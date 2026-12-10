@@ -7,8 +7,11 @@ export default function sitemap() {
     hu: new URL(base + '/hu/', origin).href,
     en: new URL(base + '/en/', origin).href,
   };
-  return Object.values(languages).map(url => ({
-    url,
-    alternates: { languages: { ...languages, 'x-default': languages.en } },
-  }));
+  return [
+    ...Object.values(languages).map(url => ({
+      url,
+      alternates: { languages: { ...languages, 'x-default': languages.en } },
+    })),
+    { url: new URL(base + '/podium/', origin).href },
+  ];
 }
