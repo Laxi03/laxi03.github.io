@@ -4,10 +4,10 @@ const proceedings = {
   2026: 'https://doi.org/10.5281/zenodo.24674441',
 };
 
-// Leave email empty to hide it. The CV button appears when public/pdf/cv.pdf exists.
+// Leave email empty to hide it. Set cv to a file name in public/pdf/ to show a CV button.
 export const contact = {
-  email: '',
-  cv: 'cv.pdf',
+  email: 'laszloakoskun@gmail.com',
+  cv: '',
 };
 
 export const profiles = [
