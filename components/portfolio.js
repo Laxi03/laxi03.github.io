@@ -155,6 +155,9 @@ export function Portfolio({ locale }) {
               <a className="action secondary" href="#publications">{strings.pubJump}</a>
               {cvHref && <Link className="action secondary" href={cvHref}>{strings.cv}</Link>}
             </div>
+            <nav className="hero-profiles" aria-label={locale === 'hu' ? 'Profilok' : 'Profiles'}>
+              {profiles.map(profile => <a key={profile.label} href={profile.href}>{profile.label}<span aria-hidden="true">↗</span></a>)}
+            </nav>
           </div>
           <aside className="areas" aria-label={strings.researchAreas}>
             <div className="trace" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -167,17 +170,11 @@ export function Portfolio({ locale }) {
           </aside>
         </div>
       </section>
-      <div className="profiles">
-        <div className="wrap profile-grid">
-          {profiles.map(profile => <a key={profile.label} href={profile.href}>
-            <span>{profile.label}</span>{profile.label !== profile.detail && <span>{profile.detail}</span>}
-          </a>)}
-        </div>
-      </div>
       <section className="highlights" aria-label={strings.highlightsLabel}>
         <div className="wrap highlight-grid">
           {strings.highlights(highlightCounts).map(([value, label]) => <div className="highlight" key={label}>
-            <strong>{value}</strong><span>{label}</span>
+            <strong>{String(value).replace(/(st|nd|rd|th)$/, '')}{/(st|nd|rd|th)$/.test(String(value)) && <sup>{String(value).slice(-2)}</sup>}</strong>
+            <span>{label}</span>
           </div>)}
         </div>
       </section>
