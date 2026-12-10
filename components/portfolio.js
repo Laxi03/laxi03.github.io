@@ -214,6 +214,7 @@ export function Portfolio({ locale }) {
               <div className="link-row">
                 <Link className="text-link" href={item.pdf ? base + '/pdf/' + item.pdf : item.href}>{strings.official}</Link>
                 {item.docs?.map(doc => <DocumentLink key={doc.file} doc={doc} locale={locale}/>)}
+                {item.links?.map(link => <Link key={link.href} className="text-link" href={link.href}>{link.label[locale]}</Link>)}
               </div>
             </div>
           </article>)}
@@ -228,7 +229,7 @@ export function Portfolio({ locale }) {
             {project.supervisor && <p className="mentor">{strings.thesis} · {project.supervisor[locale]}</p>}
             <div className="link-row">
               {project.docs.map(doc => <DocumentLink key={doc.file} doc={doc} locale={locale}/>)}
-              {project.links?.map(link => <Link key={link.label.en} className="text-link" href={link.path ? base + link.path : link.href}>{link.label[locale]}</Link>)}
+              {project.links?.map(link => <Link key={link.href || link.path} className="text-link" href={link.path ? base + link.path : link.href}>{link.label[locale]}</Link>)}
             </div>
           </article>)}
         </div>
