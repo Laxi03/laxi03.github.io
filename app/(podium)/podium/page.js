@@ -4,7 +4,7 @@ const pageUrl = new URL(base + '/podium/', origin).href;
 const portfolio = base + '/en/';
 const repo = 'https://github.com/Laxi03/podium';
 const latest = repo + '/releases/latest';
-const version = '1.1.0';
+const version = '1.1.1';
 const download = file => repo + '/releases/download/v' + version + '/' + file;
 const img = file => base + '/podium/' + file;
 
@@ -79,7 +79,7 @@ const faqs = [
   ['Do I need to install the LaTeX package?', 'podium is on CTAN, so TeX Live and MiKTeX include it after an update. On Overleaf, upload podium.sty to the project (or start from the Beamer template) until Overleaf\u2019s yearly TeX Live update includes it.'],
   ['Does it work on Windows and Linux?', 'Yes. There is a native app for each: an installer for Windows (x64 and ARM) and an AppImage or .deb for Linux. If you cannot install anything, Podium.html runs in Chrome or Edge.'],
   ['How is it different from pdfpc or Pympress?', 'Podium is a modern, easy-to-install app on macOS, Windows and Linux. Its notes stay invisible in every PDF viewer, so one PDF serves for presenting and for handing in.'],
-  ['Why do I get a warning on first launch?', 'The apps are not signed with a paid certificate yet. On a Mac, open Podium once, then choose Open Anyway in System Settings → Privacy & Security. On Windows, if SmartScreen appears, click More info → Run anyway.'],
+  ['Is the Mac app signed?', 'Yes. It is signed with an Apple Developer ID and notarized by Apple, so it opens like any other app; macOS only confirms once that it was downloaded from the internet. On Windows, if SmartScreen appears, click More info → Run anyway.'],
 ];
 
 const keys = [['⌘', '↩'], ['→'], ['B'], ['T'], ['esc']];
@@ -205,7 +205,7 @@ export default function PodiumPage() {
                 <a className="pd-btn pd-btn-primary" href={download('Podium-' + version + '-arm64.dmg')}>Apple Silicon</a>
                 <a className="pd-btn pd-btn-ghost" href={download('Podium-' + version + '-x64.dmg')}>Intel</a>
               </div>
-              <p className="pd-fine">First launch: open it once, then System Settings → Privacy &amp; Security → Open Anyway.</p>
+              <p className="pd-fine">Signed and notarized by Apple.</p>
             </article>
             <article className="pd-dl-card">
               <div className="pd-card-ico"><Icon name="window"/></div>
