@@ -259,7 +259,7 @@ export default function PodiumPage() {
     <footer className="pd-footer">
       <div className="pd-wrap pd-footer-inner">
         <span>Podium · MIT license · Made by <a href={portfolio}>László Ákos Kun</a></span>
-        <span><a href={repo}>GitHub</a><a href={repo + '/issues'}>Report a bug</a><a href={latest}>Releases</a></span>
+        <span><a href={repo}>GitHub</a><a href={repo + '/issues'}>Report a bug</a><a href={latest}>Releases</a><a href="/podium/privacy/">Privacy</a></span>
       </div>
     </footer>
   </>;

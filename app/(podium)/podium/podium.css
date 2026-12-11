@@ -158,3 +158,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   html { scroll-behavior: auto; }
   .pd *, .pd *::before, .pd *::after { transition: none !important; }
 }
+
+/* Privacy policy */
+.pd-legal h3 { margin: 36px 0 10px; font-size: 1.2rem; font-weight: 650; letter-spacing: -.01em; }
+.pd-legal p { margin: 0 0 14px; color: var(--mute); line-height: 1.65; max-width: 44em; }
+.pd-legal h2 { margin-bottom: 18px; }
+.pd-legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

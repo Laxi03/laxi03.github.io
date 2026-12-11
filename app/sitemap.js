@@ -13,5 +13,6 @@ export default function sitemap() {
       alternates: { languages: { ...languages, 'x-default': languages.en } },
     })),
     { url: new URL(base + '/podium/', origin).href },
+    { url: new URL(base + '/podium/privacy/', origin).href },
   ];
 }
