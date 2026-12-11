@@ -76,7 +76,7 @@ const features = [
 
 const faqs = [
   ['Is Podium free?', 'Yes. Podium is open source under the MIT license, with no account, subscription or tracking.'],
-  ['Does it work with Overleaf?', 'Yes. Upload podium.sty, or start from the ready-made Beamer template, write \\note{...} as usual, download the PDF and open it in Podium.'],
+  ['Do I need to install the LaTeX package?', 'podium is on CTAN, so TeX Live and MiKTeX include it after an update. On Overleaf, upload podium.sty to the project (or start from the Beamer template) until Overleaf\u2019s yearly TeX Live update includes it.'],
   ['Does it work on Windows and Linux?', 'Yes. There is a native app for each: an installer for Windows (x64 and ARM) and an AppImage or .deb for Linux. If you cannot install anything, Podium.html runs in Chrome or Edge.'],
   ['How is it different from pdfpc or Pympress?', 'Podium is a modern, easy-to-install app on macOS, Windows and Linux. Its notes stay invisible in every PDF viewer, so one PDF serves for presenting and for handing in.'],
   ['Why do I get a warning on first launch?', 'The apps are not signed with a paid certificate yet. On a Mac, open Podium once, then choose Open Anyway in System Settings → Privacy & Security. On Windows, if SmartScreen appears, click More info → Run anyway.'],
@@ -150,7 +150,7 @@ export default function PodiumPage() {
         <div className="pd-wrap">
           <p className="pd-eyebrow">Speaker notes</p>
           <h2 id="notes-title">One PDF. Two views.</h2>
-          <p className="pd-sub">With <code>podium.sty</code>, your notes are stored invisibly inside the PDF. Hand in the same file you present.</p>
+          <p className="pd-sub">With <code>podium.sty</code>, your notes are stored invisibly inside the PDF. Hand in the same file you present. The package is on <a className="pd-inline" href="https://ctan.org/pkg/podium">CTAN</a>, so it comes with TeX Live and MiKTeX.</p>
           <div className="pd-compare">
             <figure>
               <img src={img('slide.png')} width={1200} height={673} alt="The slide in an ordinary PDF viewer, with no notes visible"/>
@@ -172,7 +172,7 @@ export default function PodiumPage() {
 <span className="k">\end</span>{'{frame}'}
             </code></pre>
             <ol className="pd-steps">
-              <li><b>Add one line</b><span><code>\usepackage{'{podium}'}</code> next to your other packages.</span></li>
+              <li><b>Add one line</b><span><code>\usepackage{'{podium}'}</code>. It ships with TeX Live and MiKTeX via CTAN.</span></li>
               <li><b>Compile as usual</b><span>pdfLaTeX, LuaLaTeX, XeLaTeX or Overleaf.</span></li>
               <li><b>Open in Podium</b><span>Press ⌘↩ and start talking.</span></li>
             </ol>

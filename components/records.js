@@ -118,11 +118,12 @@ export const engineering = [
     language: 'en',
     tag: { en: 'Open-source software · 2026', hu: 'Nyílt forráskódú szoftver · 2026' },
     title: { en: 'Podium: presenter view for LaTeX Beamer', hu: 'Podium: előadói nézet LaTeX Beamer-prezentációkhoz' },
-    text: { en: 'A desktop app for macOS, Windows and Linux that shows a timer, the next slide and speaker notes hidden inside the PDF, while only the slides go to the projector. Its LaTeX package was submitted to CTAN.', hu: 'Asztali alkalmazás macOS-re, Windowsra és Linuxra, amely időzítőt, a következő diát és a PDF-be rejtett előadói jegyzeteket mutatja, miközben a projektorra csak a diák kerülnek. A LaTeX-csomagját beküldtem a CTAN-ra.' },
+    text: { en: 'A desktop app for macOS, Windows and Linux that shows a timer, the next slide and speaker notes hidden inside the PDF, while only the slides go to the projector. Its LaTeX package is published on CTAN.', hu: 'Asztali alkalmazás macOS-re, Windowsra és Linuxra, amely időzítőt, a következő diát és a PDF-be rejtett előadói jegyzeteket mutatja, miközben a projektorra csak a diák kerülnek. A LaTeX-csomagja a CTAN-on is elérhető.' },
     docs: [],
     links: [
       { label: { en: 'Project page', hu: 'A projekt oldala' }, path: '/podium/' },
       { label: { en: 'Source on GitHub', hu: 'Forráskód a GitHubon' }, href: 'https://github.com/Laxi03/podium' },
+      { label: { en: 'CTAN package', hu: 'CTAN-csomag' }, href: 'https://ctan.org/pkg/podium' },
     ],
   },
 ];

@@ -67,6 +67,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 .pd-section h2 { margin-top: 10px; font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.07; font-weight: 700; letter-spacing: -.035em; max-width: 16em; }
 .pd-section h2 span { color: var(--mute); }
 .pd-sub { margin-top: 18px; max-width: 38em; font-size: 1.12rem; color: var(--dim); }
+.pd-inline { color: var(--fg); text-decoration: underline; text-decoration-color: rgba(226, 38, 77, .6); text-underline-offset: 3px; }
 .pd-sub code, .pd-steps code { color: #f0c7d0; background: rgba(200, 20, 58, .12); padding: 1px 6px; border-radius: 5px; }
 
 .pd-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 56px; }
