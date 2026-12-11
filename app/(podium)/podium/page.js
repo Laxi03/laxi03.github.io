@@ -4,12 +4,12 @@ const pageUrl = new URL(base + '/podium/', origin).href;
 const portfolio = base + '/en/';
 const repo = 'https://github.com/Laxi03/podium';
 const latest = repo + '/releases/latest';
-const version = '1.0.0';
+const version = '1.1.0';
 const download = file => repo + '/releases/download/v' + version + '/' + file;
 const img = file => base + '/podium/' + file;
 
-const title = 'Podium: presenter view for LaTeX Beamer PDFs on Mac and Windows';
-const description = 'Free, open-source presenter view for LaTeX Beamer: a timer, the current and next slide, and speaker notes hidden inside the PDF. A native macOS app and a browser version for Windows and Linux. A modern alternative to pdfpc and Pympress.';
+const title = 'Podium: presenter view for LaTeX Beamer PDFs on Mac, Windows and Linux';
+const description = 'Free, open-source presenter view for LaTeX Beamer: a timer, the current and next slide, and speaker notes hidden inside the PDF. Native apps for macOS, Windows and Linux, plus a browser version. A modern alternative to pdfpc and Pympress.';
 
 export const metadata = {
   metadataBase: new URL(origin),
@@ -36,7 +36,7 @@ const jsonLd = {
   downloadUrl: latest,
   softwareVersion: version,
   applicationCategory: 'PresentationApplication',
-  operatingSystem: 'macOS 11 or later, Windows, Linux',
+  operatingSystem: 'macOS 11 or later, Windows 10 or later, Linux',
   license: 'https://opensource.org/licenses/MIT',
   isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
@@ -69,17 +69,17 @@ const features = [
   ['timer', 'A timer that helps', 'Set the length of your talk. A thin progress line fills up, turns amber near the end and red when you run over.'],
   ['next', 'Current and next slide', 'See exactly what comes next. The preview knows Beamer overlays, so a new bullet never surprises you.'],
   ['notes', 'Notes from the PDF', 'Write \\note{} as always. Podium reads the notes straight from the PDF, and no extra file is needed.'],
-  ['display', 'Projector handled', 'Press ⌘↩ and the slides go full screen on the external display. Your view stays on the laptop, and nothing goes to sleep.'],
+  ['display', 'Projector handled', 'Press ⌘↩ (Ctrl+Enter on Windows and Linux) and the slides go full screen on the external display. Your view stays on the laptop, and nothing goes to sleep.'],
   ['overlay', 'Works with what you have', 'Any PDF works as slides. Podium also reads pdfpc notes and Beamer notes-on-second-screen PDFs.'],
-  ['lock', 'Private and offline', 'No account, no upload, no tracking. The Mac app runs without an internet connection.'],
+  ['lock', 'Private and offline', 'No account, no upload, no tracking. The desktop apps run without an internet connection.'],
 ];
 
 const faqs = [
   ['Is Podium free?', 'Yes. Podium is open source under the MIT license, with no account, subscription or tracking.'],
   ['Does it work with Overleaf?', 'Yes. Upload podium.sty, or start from the ready-made Beamer template, write \\note{...} as usual, download the PDF and open it in Podium.'],
-  ['Does it work on Windows and Linux?', 'Yes. Download Podium.html and open it in Chrome or Edge. Nothing to install, and it places the slides on your second screen.'],
-  ['How is it different from pdfpc or Pympress?', 'Podium is a native, modern Mac app with a one-file browser version for Windows and Linux. Its notes stay invisible in every PDF viewer, so one PDF serves for presenting and for handing in.'],
-  ['Why does macOS warn me on first launch?', 'The app is not notarized by Apple yet. Open it once, then choose Open Anyway in System Settings → Privacy & Security.'],
+  ['Does it work on Windows and Linux?', 'Yes. There is a native app for each: an installer for Windows (x64 and ARM) and an AppImage or .deb for Linux. If you cannot install anything, Podium.html runs in Chrome or Edge.'],
+  ['How is it different from pdfpc or Pympress?', 'Podium is a modern, easy-to-install app on macOS, Windows and Linux. Its notes stay invisible in every PDF viewer, so one PDF serves for presenting and for handing in.'],
+  ['Why do I get a warning on first launch?', 'The apps are not signed with a paid certificate yet. On a Mac, open Podium once, then choose Open Anyway in System Settings → Privacy & Security. On Windows, if SmartScreen appears, click More info → Run anyway.'],
 ];
 
 const keys = [['⌘', '↩'], ['→'], ['B'], ['T'], ['esc']];
@@ -115,7 +115,7 @@ export default function PodiumPage() {
             <a className="pd-btn pd-btn-primary" href={download('Podium-' + version + '-arm64.dmg')}><Icon name="apple" fill/>Download for Mac</a>
             <a className="pd-btn pd-btn-ghost" href="#download">Windows &amp; Linux</a>
           </div>
-          <p className="pd-meta">macOS 11+ · Apple Silicon and <a href={download('Podium-' + version + '-x64.dmg')}>Intel</a> · <a href={repo}>Source on GitHub</a></p>
+          <p className="pd-meta">macOS · <a href={download('Podium-Setup-' + version + '-x64.exe')}>Windows</a> · <a href="#download">Linux</a> · <a href={repo}>Source on GitHub</a></p>
         </div>
         <div className="pd-wrap">
           <figure className="pd-window">
@@ -200,7 +200,7 @@ export default function PodiumPage() {
             <article className="pd-dl-card pd-dl-main">
               <div className="pd-card-ico"><Icon name="apple" fill/></div>
               <h3>Mac</h3>
-              <p>Native app for macOS 11 Big Sur or later. Opens PDFs from Finder, with ⌘O or by dragging onto the Dock icon.</p>
+              <p>macOS 11 Big Sur or later. Opens PDFs from Finder, with ⌘O or by dragging onto the Dock icon.</p>
               <div className="pd-dl-links">
                 <a className="pd-btn pd-btn-primary" href={download('Podium-' + version + '-arm64.dmg')}>Apple Silicon</a>
                 <a className="pd-btn pd-btn-ghost" href={download('Podium-' + version + '-x64.dmg')}>Intel</a>
@@ -209,19 +209,27 @@ export default function PodiumPage() {
             </article>
             <article className="pd-dl-card">
               <div className="pd-card-ico"><Icon name="window"/></div>
-              <h3>Windows &amp; Linux</h3>
-              <p>A single HTML file. Open it in Chrome or Edge, with nothing to install.</p>
-              <div className="pd-dl-links"><a className="pd-btn pd-btn-ghost" href={download('Podium.html')}>Podium.html</a></div>
+              <h3>Windows</h3>
+              <p>Windows 10 or 11. Installer with Start menu shortcut and Open with → Podium for PDFs.</p>
+              <div className="pd-dl-links">
+                <a className="pd-btn pd-btn-ghost" href={download('Podium-Setup-' + version + '-x64.exe')}>x64</a>
+                <a className="pd-btn pd-btn-ghost" href={download('Podium-Setup-' + version + '-arm64.exe')}>ARM</a>
+              </div>
+              <p className="pd-fine">If SmartScreen appears: More info → Run anyway.</p>
             </article>
             <article className="pd-dl-card">
-              <div className="pd-card-ico"><Icon name="tex"/></div>
-              <h3>LaTeX</h3>
-              <p>The notes package and a clean Beamer template, ready for Overleaf.</p>
+              <div className="pd-card-ico"><Icon name="display"/></div>
+              <h3>Linux</h3>
+              <p>An AppImage for any distribution, or a .deb package for Debian and Ubuntu.</p>
               <div className="pd-dl-links">
-                <a className="pd-btn pd-btn-ghost" href={download('podium.sty')}>podium.sty</a>
-                <a className="pd-btn pd-btn-ghost" href={download('Podium-Beamer-template.zip')}>Template</a>
+                <a className="pd-btn pd-btn-ghost" href={download('Podium-' + version + '-x86_64.AppImage')}>AppImage</a>
+                <a className="pd-btn pd-btn-ghost" href={download('Podium-' + version + '-amd64.deb')}>.deb</a>
               </div>
             </article>
+          </div>
+          <div className="pd-dl-extra">
+            <a href={download('Podium.html')}><b>No install?</b> Podium.html runs in Chrome or Edge on any computer.</a>
+            <a href={download('Podium-Beamer-template.zip')}><b>LaTeX</b> podium.sty and a clean Beamer template, ready for Overleaf.</a>
           </div>
         </div>
       </section>

@@ -118,7 +118,7 @@ export const engineering = [
     language: 'en',
     tag: { en: 'Open-source software · 2026', hu: 'Nyílt forráskódú szoftver · 2026' },
     title: { en: 'Podium: presenter view for LaTeX Beamer', hu: 'Podium: előadói nézet LaTeX Beamer-prezentációkhoz' },
-    text: { en: 'A macOS app and browser tool that shows a timer, the next slide and speaker notes hidden inside the PDF, while only the slides go to the projector.', hu: 'macOS-alkalmazás és böngészős eszköz, amely időzítőt, a következő diát és a PDF-be rejtett előadói jegyzeteket mutatja, miközben a projektorra csak a diák kerülnek.' },
+    text: { en: 'A desktop app for macOS, Windows and Linux that shows a timer, the next slide and speaker notes hidden inside the PDF, while only the slides go to the projector. Its LaTeX package was submitted to CTAN.', hu: 'Asztali alkalmazás macOS-re, Windowsra és Linuxra, amely időzítőt, a következő diát és a PDF-be rejtett előadói jegyzeteket mutatja, miközben a projektorra csak a diák kerülnek. A LaTeX-csomagját beküldtem a CTAN-ra.' },
     docs: [],
     links: [
       { label: { en: 'Project page', hu: 'A projekt oldala' }, path: '/podium/' },
