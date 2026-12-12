@@ -4,7 +4,7 @@ const pageUrl = new URL(base + '/podium/', origin).href;
 const portfolio = base + '/en/';
 const repo = 'https://github.com/Laxi03/podium';
 const latest = repo + '/releases/latest';
-const version = '1.1.1';
+const version = '1.1.2';
 const download = file => repo + '/releases/download/v' + version + '/' + file;
 const img = file => base + '/podium/' + file;
 
